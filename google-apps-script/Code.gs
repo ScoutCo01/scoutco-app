@@ -992,11 +992,13 @@ function currentClassBlock_(blocks, today) {
   return now || blocks.filter(function (b) { return b.start > today; })[0] || blocks[blocks.length - 1] || null;
 }
 
-/** "Block 2" → "B2". Anything else keeps its first few letters. */
+/** "Block 2" → "B2". "Preseason GPP" → "GPP" (a short capitals word tells blocks apart). Anything else keeps its first few letters. */
 function blockShort_(name, i) {
   var m = String(name || "").match(/(\d+)/);
   if (/^\s*block/i.test(name) && m) return "B" + m[1];
   if (!String(name || "").trim()) return "B" + (i + 1);
+  var caps = String(name).match(/\b[A-Z]{2,5}\d*\b/);
+  if (caps) return caps[0];
   return String(name).trim().slice(0, 8);
 }
 
